@@ -4,3 +4,6 @@ database/*.db
 database/*.db-shm
 database/*.db-wal
 uploads/*
+
+# Firebase Service Account
+firebase-service-account.json
