@@ -6,7 +6,7 @@ router.use(verificarToken);
 const { pool } = require("../database/postgres");
 
 // ======================================================
-// CONFIGURACOES
+// CONFIGURAÃ‡Ã•ES
 // ======================================================
 
 router.get("/configuracoes", async (req, res) => {
@@ -20,10 +20,10 @@ router.get("/configuracoes", async (req, res) => {
 
     res.json(resultado.rows[0] || null);
   } catch (erro) {
-    console.error("Erro ao buscar configuracoes:", erro);
+    console.error("âŒ Erro ao buscar configuraÃ§Ãµes:", erro);
 
     res.status(500).json({
-      erro: "Erro ao buscar configuracoes financeiras.",
+      erro: "Erro ao buscar configuraÃ§Ãµes financeiras.",
     });
   }
 });
@@ -86,10 +86,10 @@ router.put("/configuracoes", async (req, res) => {
 
     res.json(resultado.rows[0]);
   } catch (erro) {
-    console.error("Erro ao atualizar configuracoes:", erro);
+    console.error("âŒ Erro ao atualizar configuraÃ§Ãµes:", erro);
 
     res.status(500).json({
-      erro: "Erro ao atualizar configuracoes financeiras.",
+      erro: "Erro ao atualizar configuraÃ§Ãµes financeiras.",
     });
   }
 });
@@ -108,7 +108,7 @@ router.get("/insumos", async (req, res) => {
 
     res.json(resultado.rows);
   } catch (erro) {
-    console.error("Erro ao buscar insumos:", erro);
+    console.error("âŒ Erro ao buscar insumos:", erro);
 
     res.status(500).json({
       erro: "Erro ao buscar insumos.",
@@ -127,7 +127,7 @@ router.post("/insumos", async (req, res) => {
     if (typeof nome !== "string" || !nome.trim() ||
         typeof unidade !== "string" || !unidade.trim()) {
       return res.status(400).json({
-        erro: "Nome e unidade sao obrigatorios.",
+        erro: "Nome e unidade sÃ£o obrigatÃ³rios.",
       });
     }
 
@@ -138,7 +138,7 @@ router.post("/insumos", async (req, res) => {
         !Number.isFinite(custoInformado) ||
         custoInformado < 0) {
       return res.status(400).json({
-        erro: "O custo unitario deve ser um numero finito e nao negativo.",
+        erro: "O custo unitÃ¡rio deve ser um nÃºmero finito e nÃ£o negativo.",
       });
     }
 
@@ -161,7 +161,7 @@ router.post("/insumos", async (req, res) => {
 
     res.status(201).json(resultado.rows[0]);
   } catch (erro) {
-    console.error("Erro ao criar insumo:", erro);
+    console.error("âŒ Erro ao criar insumo:", erro);
 
     res.status(500).json({
       erro: "Erro ao criar insumo.",
@@ -182,21 +182,21 @@ router.put("/insumos/:id", async (req, res) => {
 
     if (!Number.isInteger(idInsumo) || idInsumo <= 0) {
       return res.status(400).json({
-        erro: "ID de insumo invalido.",
+        erro: "ID de insumo invÃ¡lido.",
       });
     }
 
     if (nome !== undefined &&
         (typeof nome !== "string" || !nome.trim())) {
       return res.status(400).json({
-        erro: "O nome nao pode ficar vazio.",
+        erro: "O nome nÃ£o pode ficar vazio.",
       });
     }
 
     if (unidade !== undefined &&
         (typeof unidade !== "string" || !unidade.trim())) {
       return res.status(400).json({
-        erro: "A unidade nao pode ficar vazia.",
+        erro: "A unidade nÃ£o pode ficar vazia.",
       });
     }
 
@@ -210,7 +210,7 @@ router.put("/insumos/:id", async (req, res) => {
           !Number.isFinite(custoValidado) ||
           custoValidado < 0) {
         return res.status(400).json({
-          erro: "O custo unitario deve ser um numero finito e nao negativo.",
+          erro: "O custo unitÃ¡rio deve ser um nÃºmero finito e nÃ£o negativo.",
         });
       }
     }
@@ -244,13 +244,13 @@ router.put("/insumos/:id", async (req, res) => {
 
     if (!resultado.rows.length) {
       return res.status(404).json({
-        erro: "Insumo nao encontrado.",
+        erro: "Insumo nÃ£o encontrado.",
       });
     }
 
     res.json(resultado.rows[0]);
   } catch (erro) {
-    console.error("Erro ao atualizar insumo:", erro);
+    console.error("âŒ Erro ao atualizar insumo:", erro);
 
     res.status(500).json({
       erro: "Erro ao atualizar insumo.",
@@ -273,7 +273,7 @@ router.get("/custos-operacionais", async (req, res) => {
     res.json(resultado.rows);
   } catch (erro) {
     console.error(
-      "Erro ao buscar custos operacionais:",
+      "âŒ Erro ao buscar custos operacionais:",
       erro
     );
 
@@ -308,7 +308,7 @@ router.post("/custos-operacionais", async (req, res) => {
     if (!nome || !categoria || !unidade) {
       return res.status(400).json({
         erro:
-          "Nome, categoria e unidade sao obrigatorios.",
+          "Nome, categoria e unidade sÃ£o obrigatÃ³rios.",
       });
     }
 
@@ -334,7 +334,7 @@ router.post("/custos-operacionais", async (req, res) => {
     res.status(201).json(resultado.rows[0]);
   } catch (erro) {
     console.error(
-      "Erro ao criar custo operacional:",
+      "âŒ Erro ao criar custo operacional:",
       erro
     );
 
@@ -345,7 +345,7 @@ router.post("/custos-operacionais", async (req, res) => {
 });
 
 // ======================================================
-// COMPOSICAO DO PRODUTO
+// COMPOSIÃ‡ÃƒO DO PRODUTO
 // ======================================================
 
 router.get(
@@ -986,6 +986,41 @@ router.post("/produtos-financeiro", async (req, res) => {
     }
 });
 
+
+// ATUALIZAR PRODUTO FINANCEIRO EXISTENTE (não cria novo registro)
+router.put("/produtos-financeiro/:id", async (req, res) => {
+    try {
+        const id = Number(req.params.id);
+        const { nome, descricao = "", markup_percentual = 0 } = req.body;
+        const markup = Number(markup_percentual);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({ erro: "ID de produto inválido." });
+        }
+        if (typeof nome !== "string" || !nome.trim()) {
+            return res.status(400).json({ erro: "Informe o nome do produto." });
+        }
+        if (!Number.isFinite(markup) || markup < 0) {
+            return res.status(400).json({ erro: "O markup deve ser um número válido e não negativo." });
+        }
+
+        const resultado = await pool.query(
+            `UPDATE financeiro_produtos
+             SET nome = $1, descricao = $2, markup_percentual = $3, atualizado_em = NOW()
+             WHERE id = $4
+             RETURNING id, nome, descricao, produto_comercial_id, markup_percentual, ativo, criado_em, atualizado_em`,
+            [nome.trim(), String(descricao || ""), markup, id]
+        );
+
+        if (resultado.rowCount === 0) {
+            return res.status(404).json({ erro: "Produto financeiro não encontrado." });
+        }
+        return res.json(resultado.rows[0]);
+    } catch (erro) {
+        console.error("Erro ao atualizar produto financeiro:", erro);
+        return res.status(500).json({ erro: "Não foi possível atualizar o produto financeiro." });
+    }
+});
 
 // DETALHES DO PRODUTO FINANCEIRO
 router.get(
